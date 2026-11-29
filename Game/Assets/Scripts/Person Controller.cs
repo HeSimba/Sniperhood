@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 // Character movement using CharacterController and the new Input System
 [RequireComponent(typeof(CharacterController))]
@@ -16,13 +17,14 @@ public class PersonController : MonoBehaviour
     [SerializeField] private float walkSpeed = 5f;
     [SerializeField] private float sprintSpeed = 8f;
     [SerializeField] private float crouchSpeed = 2.5f;
+    [SerializeField] private float rotationSpeed = 720f;
+    [SerializeField] private Transform cameraTransform;
     [SerializeField] private float jumpHeight = 1.2f;
     [SerializeField] private float gravity = -20f;
 
     [Header("Crouch")]
     [SerializeField] private float crouchHeight = 1f;
     [SerializeField] private float crouchTransitionSpeed = 6f; // units per second
-    [SerializeField] private Transform cameraTransform;        // optional, lowered while crouching
     [SerializeField] private LayerMask obstacleMask = ~0;      // what blocks standing up
 
     private CharacterController controller;
@@ -46,7 +48,9 @@ public class PersonController : MonoBehaviour
         feetLocalY = controller.center.y - standingHeight / 2f;
 
         crouchHeight = Mathf.Max(crouchHeight, controller.radius * 2f);
-
+        
+        if (cameraTransform == null && Camera.main != null) cameraTransform = Camera.main.transform;
+        
         if (cameraTransform != null)
             standingCameraY = cameraTransform.localPosition.y;
     }
@@ -86,8 +90,24 @@ public class PersonController : MonoBehaviour
 
         // 1. Horizontal movement (relative to the object's rotation)
         Vector2 moveInput = moveAction.action.ReadValue<Vector2>();
-        Vector3 direction = transform.right * moveInput.x + transform.forward * moveInput.y;
-        direction = Vector3.ClampMagnitude(direction, 1f); // no faster diagonal movement
+
+        Vector3 camForward = cameraTransform.forward;
+        Vector3 camRight = cameraTransform.right;
+        camForward.y = 0f;
+        camRight.y = 0f;
+        camForward.Normalize();
+        camRight.Normalize();
+
+        Vector3 direction = camRight * moveInput.x + camForward * moveInput.y;
+        direction = Vector3.ClampMagnitude(direction, 1f);
+
+        // Поворачиваем рыцаря лицом туда, куда он бежит
+        if (direction.magnitude > 0.01f)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.RotateTowards(
+                transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+        }
 
         bool isSprinting = sprintAction != null && sprintAction.action.IsPressed();
         float speed = isCrouching ? crouchSpeed : (isSprinting ? sprintSpeed : walkSpeed);

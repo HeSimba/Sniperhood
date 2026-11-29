@@ -3,30 +3,39 @@ using UnityEngine.InputSystem;
 
 public class MouseLook : MonoBehaviour
 {
-    [Header("Input (Input Actions)")]
+    [Header("Input Actions")]
     [SerializeField] private InputActionReference lookAction; // Value, Vector2
 
+    [Header("Target")]
+    [SerializeField] private Transform target;                // Перетащи сюда игрока
+    [SerializeField] private Vector3 targetOffset = new Vector3(0f, 1.5f, 0f); // Точка фокуса (плечи/голова)
+    [SerializeField] private float distance = 4.5f;           // Расстояние от камеры до игрока
+
     [Header("Look")]
-    [SerializeField] private Transform cameraTransform;       // child camera
     [SerializeField] private float sensitivity = 0.1f;
-    [SerializeField] private float minPitch = -85f;           // look down limit
-    [SerializeField] private float maxPitch = 85f;            // look up limit
+    [SerializeField] private float minPitch = -30f;           // Ограничение взгляда снизу вверх
+    [SerializeField] private float maxPitch = 70f;            // Ограничение взгляда сверху вниз
     [SerializeField] private bool lockCursor = true;
 
-    private float pitch;
+    private float yaw;   // Поворот влево-вправо (вокруг оси Y)
+    private float pitch = 15f; // Наклон вверх-вниз (вокруг оси X)
     private bool inputReady;
 
     private void Awake()
     {
-        inputReady = lookAction != null && cameraTransform != null;
+        inputReady = lookAction != null && target != null;
         if (!inputReady)
-            Debug.LogError("Assign the Look Action and Camera Transform in the Inspector.", this);
+            Debug.LogError("Assign Look Action and/or Target (Player) in the Inspector.", this);
 
         if (lockCursor)
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
+
+        // Чтобы на старте камера сразу встала за спиной рыцаря
+        if (target != null)
+            yaw = target.eulerAngles.y;
     }
 
     private void OnEnable()
@@ -41,18 +50,28 @@ public class MouseLook : MonoBehaviour
         lookAction.action.Disable();
     }
 
-    private void Update()
+    // ВАЖНО: именно LateUpdate, а не Update!
+    private void LateUpdate()
     {
         if (!inputReady) return;
 
-        // Mouse delta is already "per frame", so we don't multiply it by Time.deltaTime
+        // 1. Читаем движение мыши и накапливаем оба угла
         Vector2 look = lookAction.action.ReadValue<Vector2>() * sensitivity;
-
-        // Horizontal: rotate the whole player around the Y axis
-        transform.Rotate(Vector3.up * look.x);
-
-        // Vertical: tilt only the camera and clamp the angle
+        yaw += look.x;
         pitch = Mathf.Clamp(pitch - look.y, minPitch, maxPitch);
-        cameraTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+
+        // 2. Собираем из двух углов готовый поворот камеры
+        Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
+
+        // 3. Вычисляем точку, вокруг которой крутится камера (район плеч рыцаря)
+        Vector3 focusPoint = target.position + Vector3.up * targetOffset.y + (rotation * Vector3.right) * targetOffset.x;
+
+        // 4. Отступаем от этой точки назад вдоль направления камеры
+        Vector3 backDirection = rotation * Vector3.forward;
+        Vector3 position = focusPoint - backDirection * distance;
+
+        // 5. Применяем поворот и позицию к самой камере
+        transform.rotation = rotation;
+        transform.position = position;
     }
 }
