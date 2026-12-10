@@ -40,11 +40,13 @@ public class PlayerCamera : MonoBehaviour
     private void OnEnable()
     {
         lookAction.Enable();
+        SettingsMenu.OnSensitivityChanged += ApplySensitivity;
     }
 
     private void OnDisable()
     {
         lookAction.Disable();
+        SettingsMenu.OnSensitivityChanged -= ApplySensitivity;
     }
 
     private void Start()
@@ -52,12 +54,23 @@ public class PlayerCamera : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
+        // Подгружаем сохранённую чувствительность (если не меняли — остаётся текущая sensX)
+        ApplySensitivity(PlayerPrefs.GetFloat("MouseSens", sensX));
+
         if (cam == null) cam = GetComponentInChildren<Camera>();
         if (cam != null) targetFov = cam.fieldOfView;
     }
 
+    private void ApplySensitivity(float newSens)
+    {
+        sensX = newSens;
+        sensY = newSens;
+    }
+
     private void Update()
     {
+        if (Time.timeScale == 0f) return;
+
         Vector2 lookDelta = lookAction.ReadValue<Vector2>();
 
         yRotation += lookDelta.x * sensX;

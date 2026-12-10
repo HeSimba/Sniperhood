@@ -67,7 +67,7 @@ public class Sword : MonoBehaviour
             if (angleToEnemy > attackAngle * 0.5f)
                 continue;
 
-            EnemyHealth enemyHealth = enemyCollider.GetComponent<EnemyHealth>();
+            GuardianHealth enemyHealth = enemyCollider.GetComponent<GuardianHealth>();
             enemyHealth.TakeDamage(damage);
         }
     }

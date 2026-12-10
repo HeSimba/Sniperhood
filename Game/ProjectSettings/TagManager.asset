@@ -7,6 +7,7 @@ TagManager:
   - Usual artefact
   - Unusual artefact
   - Legendary artefact
+  - Drone
   layers:
   - Default
   - TransparentFX
