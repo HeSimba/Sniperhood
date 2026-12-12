@@ -1,0 +1,119 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/Sniperhood.uss?fileID=7433441132597879392&amp;guid=320ab8cc5424fd64ca366ac2ca3a49dc&amp;type=3#Sniperhood"/>
+    <ui:VisualElement name="connection-screen" class="screen">
+        <ui:VisualElement picking-mode="Ignore" class="skyline skyline--1"/>
+        <ui:VisualElement picking-mode="Ignore" class="skyline skyline--2"/>
+        <ui:VisualElement picking-mode="Ignore" class="skyline skyline--3"/>
+        <ui:VisualElement picking-mode="Ignore" class="skyline skyline--4"/>
+        <ui:VisualElement picking-mode="Ignore" class="skyline skyline--5"/>
+        <ui:VisualElement class="header">
+            <ui:VisualElement>
+                <ui:Label name="game-title" text="Sniperhood" class="game-title"/>
+                <ui:Label text="Bir snayper. Bir məlumat verən. Bir səhv atış." class="tagline"/>
+            </ui:VisualElement>
+            <ui:Label text="v0.1 jam build" class="muted small"/>
+        </ui:VisualElement>
+        <ui:VisualElement class="center-row">
+            <ui:VisualElement name="host-card" class="card connect-card">
+                <ui:VisualElement class="card-head">
+                    <ui:VisualElement class="icon icon--broadcast"/>
+                    <ui:Label text="Oyun yarat" class="card-title"/>
+                </ui:VisualElement>
+                <ui:Label text="Dostun bu ünvanı yazacaq" class="muted"/>
+                <ui:VisualElement class="ip-box">
+                    <ui:Label name="host-ip-label" text="192.168.1.15" class="ip-text"/>
+                    <ui:Button name="copy-ip-button" text="Kopyala" class="btn btn--ghost btn--small"/>
+                </ui:VisualElement>
+                <ui:Button name="host-button" text="Host kimi başla" class="btn btn--primary"/>
+            </ui:VisualElement>
+            <ui:Label text="və ya" class="muted or-label"/>
+            <ui:VisualElement name="client-card" class="card connect-card">
+                <ui:VisualElement class="card-head">
+                    <ui:VisualElement class="icon icon--plug"/>
+                    <ui:Label text="Oyuna qoşul" class="card-title"/>
+                </ui:VisualElement>
+                <ui:Label text="Host-un IP ünvanını yaz" class="muted"/>
+                <ui:TextField name="ip-field" value="127.0.0.1" max-length="15" class="ip-field"/>
+                <ui:Button name="client-button" text="Qoşul" class="btn btn--secondary"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="status-label" text="" class="status-label hidden"/>
+        <ui:VisualElement class="footer">
+            <ui:Label text="İkiniz eyni Wi-Fi-da olmalısınız" class="hint"/>
+            <ui:Label text="Windows Firewall soruşsa: Allow access" class="hint"/>
+            <ui:Label text="Səs üçün Discord və ya otaq söhbəti" class="hint"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="role-screen" class="screen hidden">
+        <ui:VisualElement class="topbar">
+            <ui:VisualElement class="topbar-left">
+                <ui:Label text="Lobby" class="screen-title"/>
+                <ui:Label name="room-ip-label" text="192.168.1.15" class="chip"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="topbar-right">
+                <ui:VisualElement name="player1-pill" class="player-pill">
+                    <ui:VisualElement name="player1-dot" class="dot"/>
+                    <ui:Label name="player1-name" text="Sən (host)"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="player2-pill" class="player-pill">
+                    <ui:VisualElement name="player2-dot" class="dot dot--off"/>
+                    <ui:Label name="player2-name" text="Gözlənilir..."/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="roles-row">
+            <ui:VisualElement name="sniper-card" class="role-card role-card--sniper role-card--free">
+                <ui:VisualElement class="role-bar"/>
+                <ui:VisualElement class="check-badge">
+                    <ui:Label text="✓"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="lock-badge">
+                    <ui:Label text="x"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="role-head">
+                    <ui:VisualElement class="icon icon--scope"/>
+                    <ui:VisualElement>
+                        <ui:Label text="Snayper" class="role-title"/>
+                        <ui:Label text="Hədəfi vurur" class="muted"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label text="Rəng koru görüntü" class="role-line"/>
+                <ui:Label text="Dürbün və 3 güllə" class="role-line"/>
+                <ui:Label text="Dostunu dinləməlidir" class="role-line"/>
+                <ui:VisualElement class="role-footer">
+                    <ui:Label name="sniper-state" text="Boşdur" class="state-pill"/>
+                    <ui:Button name="sniper-change-button" text="Rolu dəyiş" class="link-button"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="spotter-card" class="role-card role-card--spotter role-card--free">
+                <ui:VisualElement class="role-bar"/>
+                <ui:VisualElement class="check-badge">
+                    <ui:Label text="✓"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="lock-badge">
+                    <ui:Label text="x"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="role-head">
+                    <ui:VisualElement class="icon icon--binoculars"/>
+                    <ui:VisualElement>
+                        <ui:Label text="Məlumat verən" class="role-title"/>
+                        <ui:Label text="Hədəfi təsvir edir" class="muted"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label text="Çəpgöz, cüt görüntü" class="role-line"/>
+                <ui:Label text="Hədəf kağızı və rəng sxemi" class="role-line"/>
+                <ui:Label text="Səslə istiqamət verir" class="role-line"/>
+                <ui:VisualElement class="role-footer">
+                    <ui:Label name="spotter-state" text="Boşdur" class="state-pill"/>
+                    <ui:Button name="spotter-change-button" text="Rolu dəyiş" class="link-button"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="bottombar">
+            <ui:Button name="back-button" text="Geri" class="btn btn--ghost"/>
+            <ui:Label name="role-status-label" text="İki rol da seçilməlidir" class="role-status"/>
+            <ui:Button name="start-button" text="Oyuna başla" class="btn btn--primary btn--wide"/>
+            <ui:Label name="wait-label" text="Host-un başlatmasını gözlə..." class="role-status hidden"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
