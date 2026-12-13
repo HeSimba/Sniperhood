@@ -43,6 +43,8 @@ public class LimitedLook : MonoBehaviour
     float yaw, pitch;
     float smoothYaw, smoothPitch;
     float targetFov;
+    bool baseSynced;
+    int skipLookFrames;
 
     public bool CursorLocked => Cursor.lockState == CursorLockMode.Locked;
     /// <summary>Кадр, когда курсор был захвачен (чтобы клик захвата не считался выстрелом).</summary>
@@ -63,11 +65,43 @@ public class LimitedLook : MonoBehaviour
 
     void OnEnable()
     {
+        skipLookFrames = 4;
         if (lockCursor) LockCursor();
+    }
+
+    void OnApplicationFocus(bool hasFocus)
+    {
+        if (hasFocus)
+            skipLookFrames = 4;
+    }
+
+    /// <summary>
+    /// Call after Netcode finishes syncing the spawn transform so yaw/pitch limits
+    /// center on the park instead of the prefab's default (0,0,0) orientation.
+    /// </summary>
+    public void SyncBaseRotation(bool aimAtParkCenter = true)
+    {
+        if (aimAtParkCenter && transform.position.sqrMagnitude > 1f)
+        {
+            Vector3 toPark = Vector3.zero - transform.position;
+            if (toPark.sqrMagnitude > 0.01f)
+                transform.rotation = Quaternion.LookRotation(toPark.normalized, Vector3.up);
+        }
+
+        baseLocalRotation = transform.localRotation;
+        yaw = 0f;
+        pitch = 0f;
+        smoothYaw = 0f;
+        smoothPitch = 0f;
+        baseSynced = true;
+        skipLookFrames = 4;
     }
 
     void Update()
     {
+        if (!baseSynced)
+            SyncBaseRotation(true);
+
         if (lockCursor)
         {
             if (GameInput.KeyDown(KeyCode.Escape))
@@ -83,11 +117,22 @@ public class LimitedLook : MonoBehaviour
             }
         }
 
+        if (skipLookFrames > 0)
+        {
+            skipLookFrames--;
+            HandleZoom();
+            return;
+        }
+
         // чем сильнее приближение, тем медленнее поворот - так точнее целиться
         float zoomFactor = (slowerWhenZoomedIn && cam != null) ? cam.fieldOfView / maxFov : 1f;
+        float sens = sensitivity * GameSettings.MouseSensitivity;
         Vector2 delta = GameInput.MouseDelta;
-        float mouseX = delta.x * sensitivity * zoomFactor;
-        float mouseY = delta.y * sensitivity * zoomFactor * (invertY ? -1f : 1f);
+        // Clamp single-frame spikes (5.0 here = 50px raw mouse delta since GameInput scales by 0.1)
+        delta.x = Mathf.Clamp(delta.x, -5f, 5f);
+        delta.y = Mathf.Clamp(delta.y, -5f, 5f);
+        float mouseX = delta.x * sens * zoomFactor;
+        float mouseY = delta.y * sens * zoomFactor * (invertY ? -1f : 1f);
 
         yaw = Mathf.Clamp(yaw + mouseX, -yawLimit, yawLimit);
         pitch = Mathf.Clamp(pitch - mouseY, -pitchUpLimit, pitchDownLimit);
@@ -126,6 +171,7 @@ public class LimitedLook : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         LockedAtFrame = Time.frameCount;
+        skipLookFrames = 4;
     }
 
     /// <summary>Отпустить курсор (например, чтобы нажимать кнопки на win/lose панели).</summary>

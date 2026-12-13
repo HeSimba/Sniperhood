@@ -1,0 +1,43 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="MainMenu.uss" />
+
+    <ui:VisualElement name="root" class="root">
+
+        <!-- ============ 1. QOŞULMA PANELİ ============ -->
+        <ui:VisualElement name="connection-panel" class="panel">
+            <ui:Label name="title-label" text="Sniperhood" class="title" />
+            <ui:Label text="Bir snayper. Bir məlumat verən." class="subtitle" />
+
+            <ui:Button name="host-button" text="Host" class="btn btn-primary" />
+            <ui:Label name="host-ip-label" text="Sənin IP: ..." class="small-text" />
+
+            <ui:Label text="və ya" class="divider" />
+
+            <ui:TextField name="ip-field" value="127.0.0.1" class="ip-field" />
+            <ui:Button name="client-button" text="Client" class="btn btn-secondary" />
+
+            <ui:Label name="status-label" text="" class="status" />
+        </ui:VisualElement>
+
+        <!-- ============ 2. ROL SEÇİMİ PANELİ ============ -->
+        <ui:VisualElement name="role-panel" class="panel panel-wide hidden">
+            <ui:Label text="Rol seç" class="title title-small" />
+
+            <ui:VisualElement class="role-row">
+                <ui:VisualElement class="role-box">
+                    <ui:Button name="sniper-button" text="Snayper" class="btn btn-sniper" />
+                    <ui:Label name="sniper-state" text="Boşdur" class="small-text" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="role-box">
+                    <ui:Button name="spotter-button" text="Məlumat verən" class="btn btn-spotter" />
+                    <ui:Label name="spotter-state" text="Boşdur" class="small-text" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:Button name="start-button" text="Oyuna başla" class="btn btn-primary" />
+            <ui:Label name="role-hint" text="İki rol da seçilməlidir" class="status" />
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

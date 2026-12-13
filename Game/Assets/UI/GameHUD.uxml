@@ -1,0 +1,79 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="GameHUD.uss" />
+    <ui:VisualElement name="hud-root" picking-mode="Ignore" class="hud-root">
+
+        <!-- Spotter double-vision ghost layer (behind binoculars mask & briefing paper) -->
+        <ui:Image name="double-vision-overlay" class="double-vision-overlay hidden" picking-mode="Ignore" />
+
+        <!-- Sniper unzoomed subtle center crosshair -->
+        <ui:VisualElement name="sniper-crosshair" class="sniper-crosshair hidden" picking-mode="Ignore">
+            <ui:VisualElement class="crosshair-h" picking-mode="Ignore" />
+            <ui:VisualElement class="crosshair-v" picking-mode="Ignore" />
+            <ui:VisualElement class="crosshair-dot" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- Sniper zoomed scope overlay (square sprite centered with solid black sidebars) -->
+        <ui:VisualElement name="sniper-scope" class="sniper-scope hidden" picking-mode="Ignore">
+            <ui:VisualElement name="scope-bar-left" class="scope-sidebar" picking-mode="Ignore" />
+            <ui:Image name="scope-image" class="scope-image" picking-mode="Ignore" />
+            <ui:VisualElement name="scope-bar-right" class="scope-sidebar" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- Spotter zoomed binoculars overlay -->
+        <ui:VisualElement name="binoculars-overlay" class="binoculars-overlay hidden" picking-mode="Ignore">
+            <ui:Image name="binoculars-image" class="binoculars-image" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- Panic warning banner -->
+        <ui:Label name="panic-banner" text="TƏLAŞ! Hədəf qaçır!" class="panic-banner hidden" picking-mode="Ignore" />
+
+        <ui:Label name="paper-hint" text="[Q] Hədəf Kağızı | [ESC] Tənzimləmələr" class="paper-hint hidden" picking-mode="Ignore" />
+
+        <ui:VisualElement name="paper" class="paper hidden" picking-mode="Ignore">
+            <ui:Label name="paper-title" text="HƏDƏF MƏLUMATI" class="paper-title" picking-mode="Ignore" />
+            <ui:VisualElement class="paper-line" picking-mode="Ignore" />
+            <ui:Label name="paper-target" text="Hədəf yüklənir..." class="paper-target" picking-mode="Ignore" />
+            <ui:VisualElement class="paper-line" picking-mode="Ignore" />
+            <ui:Label name="paper-note" text="Qeyd: Snayper rəng korudur — qırmızı və zeytuni/yaşıl tonları qarışdıra bilər." class="paper-note" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- Settings overlay (toggled with ESC) -->
+        <ui:VisualElement name="settings-overlay" class="settings-overlay hidden">
+            <ui:VisualElement class="settings-card">
+                <ui:Label name="settings-title" text="Tənzimləmələr" class="settings-title" />
+
+                <ui:VisualElement class="settings-row">
+                    <ui:Label name="lang-label" text="Dil / Language" class="settings-label" />
+                    <ui:VisualElement class="lang-buttons">
+                        <ui:Button name="lang-az-btn" text="AZ" class="lang-btn lang-active" />
+                        <ui:Button name="lang-en-btn" text="EN" class="lang-btn" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="settings-row">
+                    <ui:Label name="sens-label" text="Siçan Həssaslığı: 1.0x" class="settings-label" />
+                    <ui:Slider name="sens-slider" low-value="0.3" high-value="2.5" value="1.0" class="settings-slider" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="settings-row">
+                    <ui:Label name="vol-label" text="Səs Səviyyəsi: 100%" class="settings-label" />
+                    <ui:Slider name="vol-slider" low-value="0" high-value="1" value="1" class="settings-slider" />
+                </ui:VisualElement>
+
+                <ui:Button name="resume-btn" text="Davam et" class="action-btn" />
+                <ui:Button name="settings-exit-btn" text="Çıxış" class="exit-btn" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Win / Lose overlay -->
+        <ui:VisualElement name="result-overlay" class="result-overlay hidden">
+            <ui:Label name="result-title" text="QƏLƏBƏ!" class="result-title" />
+            <ui:Label name="result-subtitle" text="Hədəf uğurla məhv edildi." class="result-subtitle" />
+            <ui:VisualElement class="result-buttons">
+                <ui:Button name="restart-btn" text="Yenidən Başla" class="action-btn restart-btn" />
+                <ui:Button name="result-exit-btn" text="Çıxış" class="exit-btn result-exit-btn" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

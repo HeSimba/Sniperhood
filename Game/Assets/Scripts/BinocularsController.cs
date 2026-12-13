@@ -1,21 +1,21 @@
 using UnityEngine;
 
 /// <summary>
-/// Управление бинокльщика: смотрит в бинокль (поворот и зум делает LimitedLook),
-/// а по клавише опускает бинокль и смотрит на бумагу с приметами.
-/// Повесь рядом с LimitedLook на объект бинокльщика.
+/// Spotter controller: looks through binoculars (rotation and zoom are handled by LimitedLook),
+/// and lowers the binoculars on key press to look at the target description paper.
+/// Attach next to LimitedLook on the spotter object.
 /// </summary>
 public class BinocularsController : MonoBehaviour
 {
     [SerializeField] LimitedLook look;
 
-    [Header("Бумага с приметами")]
-    [Tooltip("UI-объект с бумагой (необязательно)")]
+    [Header("Target Description Paper")]
+    [Tooltip("UI object for the paper (optional)")]
     [SerializeField] GameObject paperUI;
-    [Tooltip("UI-оверлей бинокля, который прячется, пока смотрим на бумагу (необязательно)")]
+    [Tooltip("Binoculars UI overlay that hides while looking at the paper (optional)")]
     [SerializeField] GameObject binocularsOverlay;
     [SerializeField] KeyCode paperKey = KeyCode.Q;
-    [Tooltip("true = бумага видна, пока держишь клавишу. false = нажал - показал, нажал - убрал")]
+    [Tooltip("true = paper is visible while holding the key. false = press to show, press again to hide")]
     [SerializeField] bool holdToShow = true;
 
     bool showingPaper;
@@ -50,7 +50,7 @@ public class BinocularsController : MonoBehaviour
         if (paperUI != null) paperUI.SetActive(show);
         if (binocularsOverlay != null) binocularsOverlay.SetActive(!show);
 
-        // пока смотрим на бумагу, бинокль не двигается
+        // disable binoculars movement while looking at the paper
         if (look != null) look.enabled = !show;
     }
 }

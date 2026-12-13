@@ -1,9 +1,9 @@
 using UnityEngine;
 
 /// <summary>
-/// Управление снайпера: ЛКМ = выстрел (один за уровень).
-/// Луч идёт из центра прицела. Если попали в человека из толпы - передаём его в CrowdManager.
-/// Повесь рядом с LimitedLook на объект снайпера.
+/// Sniper controls: LMB = shot (one per level).
+/// The ray starts at the center of the scope. If it hits a person from the crowd, we pass them to CrowdManager.
+/// Attach it next to LimitedLook on the sniper object.
 /// </summary>
 public class SniperController : MonoBehaviour
 {
@@ -11,9 +11,9 @@ public class SniperController : MonoBehaviour
     [SerializeField] LimitedLook look;
     [SerializeField] CrowdManager crowd;
 
-    [Header("Выстрел")]
+    [Header("Shot")]
     [SerializeField] float maxDistance = 500f;
-    [Tooltip("Какие слои пуля может задеть. Здания тоже должны тут быть, чтобы блокировать пулю")]
+    [Tooltip("Which layers the bullet can hit. Buildings must be included here too, so they block the bullet")]
     [SerializeField] LayerMask hitMask = ~0;
     [SerializeField] AudioSource audioSource;
     [SerializeField] AudioClip shotClip;
@@ -28,7 +28,7 @@ public class SniperController : MonoBehaviour
         lastFocusTime = Time.unscaledTime;
     }
 
-    // Клик, которым игрок вернул фокус окну игры, не должен считаться выстрелом
+    // The click that returned focus to the game window must not count as a shot
     void OnApplicationFocus(bool hasFocus)
     {
         if (hasFocus) lastFocusTime = Time.unscaledTime;
@@ -36,7 +36,7 @@ public class SniperController : MonoBehaviour
 
     void Start()
     {
-        // когда паника закончится, отпускаем курсор, чтобы можно было нажимать кнопки на панели
+        // when the panic is over, release the cursor so the buttons on the panel can be clicked
         if (crowd != null && crowd.onPanicFinished != null)
             crowd.onPanicFinished.AddListener(HandlePanicFinished);
     }
@@ -50,7 +50,7 @@ public class SniperController : MonoBehaviour
     void Update()
     {
         if (hasShot || crowd == null || crowd.PanicStarted) return;
-        if (Time.unscaledTime - lastFocusTime < 0.3f) return; // только что вернули фокус окну
+        if (Time.unscaledTime - lastFocusTime < 0.3f) return;
         if (look != null && (!look.CursorLocked || Time.frameCount <= look.LockedAtFrame)) return;
 
         if (GameInput.LeftClickDown())
@@ -65,14 +65,12 @@ public class SniperController : MonoBehaviour
         Transform origin = scopeCamera.transform;
 
         if (Physics.Raycast(origin.position, origin.forward, out RaycastHit hit, maxDistance, hitMask, QueryTriggerInteraction.Ignore))
-            victim = hit.collider.GetComponentInParent<CrowdAgent>(); // null, если попали в землю/здание
+            victim = hit.collider.GetComponentInParent<CrowdAgent>(); // null if we hit the ground/a building
 
         if (audioSource != null && shotClip != null)
             audioSource.PlayOneShot(shotClip);
 
         crowd.OnShot(victim);
-
-        // после выстрела прицел больше не двигается
         if (look != null) look.enabled = false;
     }
 

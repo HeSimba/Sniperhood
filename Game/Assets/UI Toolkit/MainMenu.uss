@@ -1,0 +1,185 @@
+/* Sniperhood - əsas menyu (qoşulma + rol seçimi) */
+
+.hidden {
+    display: none;
+}
+
+/* Bütün ekranı tutan fon */
+.root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(18, 21, 26);
+    justify-content: center;
+    align-items: center;
+}
+
+/* Mərkəzdəki kart */
+.panel {
+    width: 520px;
+    padding: 36px 40px;
+    background-color: rgb(28, 33, 41);
+    border-width: 2px;
+    border-color: rgb(42, 49, 60);
+    border-radius: 16px;
+    align-items: stretch;
+}
+
+.panel-wide {
+    width: 760px;
+}
+
+/* Yazılar */
+.title {
+    font-size: 52px;
+    color: rgb(232, 235, 240);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin-bottom: 4px;
+}
+
+.title-small {
+    font-size: 40px;
+    margin-bottom: 24px;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: rgb(139, 147, 160);
+    -unity-text-align: middle-center;
+    margin-bottom: 32px;
+}
+
+.small-text {
+    font-size: 16px;
+    color: rgb(139, 147, 160);
+    -unity-text-align: middle-center;
+    margin-top: 6px;
+}
+
+.divider {
+    font-size: 16px;
+    color: rgb(139, 147, 160);
+    -unity-text-align: middle-center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.status {
+    font-size: 18px;
+    color: rgb(196, 202, 212);
+    -unity-text-align: middle-center;
+    margin-top: 18px;
+    min-height: 24px;
+}
+
+.status-error {
+    color: rgb(242, 89, 74);
+}
+
+.status-ok {
+    color: rgb(143, 220, 171);
+}
+
+/* IP yazı sahəsi */
+.ip-field {
+    margin: 0 0 12px 0;
+}
+
+.ip-field > .unity-base-text-field__input {
+    min-height: 56px;
+    padding: 8px 14px;
+    background-color: rgb(18, 21, 26);
+    border-width: 2px;
+    border-color: rgb(42, 49, 60);
+    border-radius: 10px;
+    font-size: 24px;
+    color: rgb(232, 235, 240);
+    -unity-text-align: middle-left;
+}
+
+.ip-field > .unity-base-text-field__input:focus {
+    border-color: rgb(91, 141, 239);
+}
+
+/* Düymələr */
+.btn {
+    height: 60px;
+    margin: 0;
+    padding: 0 20px;
+    border-width: 0;
+    border-radius: 10px;
+    font-size: 24px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.btn-primary {
+    background-color: rgb(232, 235, 240);
+    color: rgb(18, 21, 26);
+}
+
+.btn-primary:hover {
+    background-color: rgb(255, 255, 255);
+}
+
+.btn-primary:active {
+    background-color: rgb(196, 202, 212);
+}
+
+.btn-secondary {
+    background-color: rgb(58, 66, 80);
+    color: rgb(232, 235, 240);
+}
+
+.btn-secondary:hover {
+    background-color: rgb(72, 82, 98);
+}
+
+.btn-secondary:active {
+    background-color: rgb(42, 49, 60);
+}
+
+.btn:disabled {
+    background-color: rgb(36, 41, 50);
+    color: rgb(107, 115, 128);
+}
+
+/* Rol seçimi */
+.role-row {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.role-box {
+    width: 320px;
+}
+
+.btn-sniper {
+    height: 140px;
+    background-color: rgb(242, 89, 74);
+    color: rgb(255, 255, 255);
+}
+
+.btn-sniper:hover {
+    background-color: rgb(255, 112, 97);
+}
+
+.btn-spotter {
+    height: 140px;
+    background-color: rgb(64, 191, 115);
+    color: rgb(255, 255, 255);
+}
+
+.btn-spotter:hover {
+    background-color: rgb(87, 212, 138);
+}
+
+/* Rolu mən seçmişəm: ağ çərçivə (kodda bu sinfi əlavə et) */
+.role-mine {
+    border-width: 4px;
+    border-color: rgb(255, 255, 255);
+}
